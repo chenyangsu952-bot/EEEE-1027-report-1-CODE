@@ -25,6 +25,10 @@ float distR = 0.0;
 #define TURN_RIGHT_L 200
 #define TURN_RIGHT_R -200
 int turnState = 0;
+unsigned long startTime = 0;
+bool endReached = false;
+unsigned long endTimeMs = 0;
+float endDistanceCm = 0.0;
 void setup() {
 pinMode(ENA, OUTPUT);
 pinMode(IN1, OUTPUT);
@@ -43,6 +47,7 @@ lcd.begin(16, 2);
 lcd.print("Line Follower");
 delay(1000);
 lcd.clear();
+startTime = millis();
 }
 void setMotor(int leftSpeed, int rightSpeed) {
 if (leftSpeed > 0) {
@@ -95,6 +100,18 @@ if (leftBlack == 1 && rightBlack == 1) {
 setMotor(SPEED_FULL, SPEED_FULL);
 lcd.setCursor(0, 0);
 lcd.print("Status: End Point ");
+if (!endReached) {
+endReached = true;
+endTimeMs = millis() - startTime;
+endDistanceCm = (distL + distR) / 20.0;
+}
+lcd.setCursor(0, 1);
+lcd.print("T:");
+lcd.print(endTimeMs / 1000.0, 1);
+lcd.print(" D:");
+lcd.print(endDistanceCm, 1);
+lcd.print("cm");
+return;
 }
 else if (leftBlack == 1) {
 turnState = 1;
