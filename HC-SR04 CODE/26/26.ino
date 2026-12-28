@@ -18,7 +18,7 @@ LiquidCrystal lcd(8, 9, 4, 5, 6, 7);
 #define TURN_RIGHT_R -50
 #define OBSTACLE_CM 10
 #define END_WINDOW_MS 200
-#define IMMUNE_TIME_MS 22000
+#define IMMUNE_TIME_MS 15000
 int turnState = 0;
 bool isEnd = false;
 unsigned long startTime;
