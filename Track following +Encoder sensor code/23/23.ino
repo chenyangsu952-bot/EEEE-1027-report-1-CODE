@@ -9,10 +9,10 @@ LiquidCrystal lcd(8, 9, 4, 5, 6, 7);
 #define SENSOR_LEFT 2
 #define SENSOR_MID 12
 #define SENSOR_RIGHT 13
-#define ENC_LEFT A0
+#define ENC_LEFT 0
 #define ENC_RIGHT A5
 #define PPR 20
-#define WHEEL_DIA 50.0
+#define WHEEL_DIA 6.48
 #define MM_PER_PULSE (PI * WHEEL_DIA / PPR)
 int lastEncL, lastEncR;
 long pulseL = 0;
