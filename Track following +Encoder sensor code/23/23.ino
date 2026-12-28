@@ -103,7 +103,7 @@ lcd.print("Status: End Point ");
 if (!endReached) {
 endReached = true;
 endTimeMs = millis() - startTime;
-endDistanceCm = (distL + distR) / 20.0;
+endDistanceCm = (distL + distR) / 2;
 }
 lcd.setCursor(0, 1);
 lcd.print("T:");
